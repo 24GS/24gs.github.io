@@ -4,15 +4,578 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>24GS</title>
+  <meta name="theme-color" content="#101310">
+  <meta name="description" content="24 Greek Samurai — twenty-four symbols, one shared identity.">
+  <title>24 Greek Samurai | 24GS</title>
+
   <style>
-    html, body {
-      margin: 0;
+    :root {
+      color-scheme: dark;
+      --background: #101310;
+      --surface: #181d19;
+      --surface-light: #202720;
+      --border: #343e35;
+      --gold: #c6a66b;
+      --gold-light: #e3c991;
+      --green: #548b68;
+      --text: #f2f0e9;
+      --muted: #a5ada3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
       min-height: 100%;
-      background: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 50% 0%, #26332a 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 100%, #1b241c 0%, transparent 45%),
+        var(--background);
+      color: var(--text);
+      font-family:
+        "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+      width: min(100%, 1080px);
+      margin: 0 auto;
+    }
+
+    /* Brand header */
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .brand-seal {
+      width: 112px;
+      height: 112px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin-bottom: 27px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: #171d18;
+      box-shadow: 0 0 45px #c6a66b18;
+    }
+
+    .brand-seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid #c6a66b66;
+      border-radius: 50%;
+    }
+
+    .brand-seal::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border: 1px dashed #c6a66b55;
+      border-radius: 50%;
+    }
+
+    .seal-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .seal-number {
+      font-family: Georgia, serif;
+      font-size: 35px;
+      font-weight: bold;
+      color: var(--gold-light);
+      letter-spacing: -2px;
+    }
+
+    .seal-name {
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 7vw, 66px);
+      font-weight: 500;
+      letter-spacing: 2px;
+      line-height: 1.08;
+    }
+
+    h1 span {
+      color: var(--gold-light);
+    }
+
+    .subtitle {
+      max-width: 500px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin-top: 28px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      width: 55px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+      );
+    }
+
+    .ornament::after {
+      transform: rotate(180deg);
+    }
+
+    /* Samurai emblem grid */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .samurai-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .samurai {
+      min-width: 0;
+      min-height: 142px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background:
+        linear-gradient(145deg, #242d25, #171c18 75%);
+      transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        transform 180ms ease;
+    }
+
+    .samurai::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      width: 64%;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.55;
+    }
+
+    .samurai:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      background: var(--surface-light);
+    }
+
+    .emblem {
+      width: 61px;
+      height: 61px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid #947b50;
+      border-radius: 50%;
+      background: #111712;
+      box-shadow: inset 0 0 15px #c6a66b12;
+    }
+
+    .emblem::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid #c6a66b55;
+      border-radius: 50%;
+    }
+
+    .emblem::after {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 5px;
+      top: 6px;
+      border-top: 2px solid var(--gold);
+      border-radius: 50%;
+    }
+
+    .greek {
+      position: relative;
+      z-index: 1;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .samurai-name {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .samurai-number {
+      position: absolute;
+      top: 9px;
+      right: 10px;
+      color: #a5ada344;
+      font-family: Georgia, serif;
+      font-size: 10px;
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 45px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p {
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 850px) {
+      .samurai-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 35px 14px;
+      }
+
+      .hero {
+        margin-bottom: 38px;
+      }
+
+      .brand-seal {
+        width: 94px;
+        height: 94px;
+      }
+
+      .seal-number {
+        font-size: 30px;
+      }
+
+      .samurai-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .samurai {
+        min-height: 125px;
+        padding: 12px 5px;
+      }
+
+      .emblem {
+        width: 53px;
+        height: 53px;
+      }
+
+      .greek {
+        font-size: 25px;
+      }
+
+      .samurai-name {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+      }
+
+      .section-heading h2 {
+        font-size: 13px;
+      }
+
+      .section-heading span {
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .samurai-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
+
 <body>
+  <main class="container">
+
+    <header class="hero">
+      <div class="brand-seal" aria-label="24GS emblem">
+        <div class="seal-content">
+          <span class="seal-number">24</span>
+          <span class="seal-name">GS</span>
+        </div>
+      </div>
+
+      <p class="eyebrow">An Independent Identity</p>
+
+      <h1>24 Greek <span>Samurai</span></h1>
+
+      <p class="subtitle">
+        Twenty-four symbols.
+        Twenty-four emblems.
+        One shared identity.
+      </p>
+
+      <div class="ornament" aria-hidden="true">✦</div>
+    </header>
+
+    <section aria-labelledby="samurai-title">
+      <div class="section-heading">
+        <h2 id="samurai-title">THE TWENTY-FOUR EMBLEMS</h2>
+        <span>01 — 24</span>
+      </div>
+
+      <div class="samurai-grid">
+
+        <article class="samurai">
+          <span class="samurai-number">01</span>
+          <div class="emblem"><span class="greek">Α</span></div>
+          <span class="samurai-name">Alpha</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">02</span>
+          <div class="emblem"><span class="greek">Β</span></div>
+          <span class="samurai-name">Beta</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">03</span>
+          <div class="emblem"><span class="greek">Γ</span></div>
+          <span class="samurai-name">Gamma</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">04</span>
+          <div class="emblem"><span class="greek">Δ</span></div>
+          <span class="samurai-name">Delta</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">05</span>
+          <div class="emblem"><span class="greek">Ε</span></div>
+          <span class="samurai-name">Epsilon</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">06</span>
+          <div class="emblem"><span class="greek">Ζ</span></div>
+          <span class="samurai-name">Zeta</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">07</span>
+          <div class="emblem"><span class="greek">Η</span></div>
+          <span class="samurai-name">Eta</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">08</span>
+          <div class="emblem"><span class="greek">Θ</span></div>
+          <span class="samurai-name">Theta</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">09</span>
+          <div class="emblem"><span class="greek">Ι</span></div>
+          <span class="samurai-name">Iota</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">10</span>
+          <div class="emblem"><span class="greek">Κ</span></div>
+          <span class="samurai-name">Kappa</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">11</span>
+          <div class="emblem"><span class="greek">Λ</span></div>
+          <span class="samurai-name">Lambda</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">12</span>
+          <div class="emblem"><span class="greek">Μ</span></div>
+          <span class="samurai-name">Mu</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">13</span>
+          <div class="emblem"><span class="greek">Ν</span></div>
+          <span class="samurai-name">Nu</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">14</span>
+          <div class="emblem"><span class="greek">Ξ</span></div>
+          <span class="samurai-name">Xi</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">15</span>
+          <div class="emblem"><span class="greek">Ο</span></div>
+          <span class="samurai-name">Omicron</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">16</span>
+          <div class="emblem"><span class="greek">Π</span></div>
+          <span class="samurai-name">Pi</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">17</span>
+          <div class="emblem"><span class="greek">Ρ</span></div>
+          <span class="samurai-name">Rho</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">18</span>
+          <div class="emblem"><span class="greek">Σ</span></div>
+          <span class="samurai-name">Sigma</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">19</span>
+          <div class="emblem"><span class="greek">Τ</span></div>
+          <span class="samurai-name">Tau</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">20</span>
+          <div class="emblem"><span class="greek">Υ</span></div>
+          <span class="samurai-name">Upsilon</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">21</span>
+          <div class="emblem"><span class="greek">Φ</span></div>
+          <span class="samurai-name">Phi</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">22</span>
+          <div class="emblem"><span class="greek">Χ</span></div>
+          <span class="samurai-name">Chi</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">23</span>
+          <div class="emblem"><span class="greek">Ψ</span></div>
+          <span class="samurai-name">Psi</span>
+        </article>
+
+        <article class="samurai">
+          <span class="samurai-number">24</span>
+          <div class="emblem"><span class="greek">Ω</span></div>
+          <span class="samurai-name">Omega</span>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>24GS</strong> &nbsp;|&nbsp; 24 GREEK SAMURAI</p>
+      <p>Twenty-four symbols. One shared identity.</p>
+    </footer>
+
+  </main>
 </body>
 </html>
